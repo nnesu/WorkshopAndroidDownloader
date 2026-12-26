@@ -26,25 +26,25 @@ class SteamMachineIdTest {
     @Test
     fun `buildSteamAuthenticationErrorMessage keeps result code and friendly text`() {
         val message = buildSteamAuthenticationErrorMessage(
-            prefix = "Steam 登录失败",
+            prefix = "Steam login failed",
             resultCode = 5,
         )
 
         assertThat(message).isEqualTo(
-            "Steam 登录失败: 账号名或密码错误 (EResult=5)",
+            "Steam login failed: Incorrect username or password (EResult=5)",
         )
     }
 
     @Test
     fun `buildSteamAuthenticationErrorMessage appends detail when available`() {
         val message = buildSteamAuthenticationErrorMessage(
-            prefix = "Steam 登录失败",
+            prefix = "Steam login failed",
             resultCode = 84,
             detail = "retry later",
         )
 
         assertThat(message).isEqualTo(
-            "Steam 登录失败: 请求过于频繁，请稍后再试 (EResult=84): retry later",
+            "Steam login failed: Too many requests, please try again later (EResult=84): retry later",
         )
     }
 }

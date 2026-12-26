@@ -171,18 +171,18 @@ internal fun buildSteamAuthenticationErrorMessage(
 
 internal fun steamAuthenticationResultDescription(resultCode: Int): String? =
     when (resultCode) {
-        5 -> "账号名或密码错误"
-        8 -> "Steam 拒绝了当前认证请求参数"
-        15 -> "Steam 拒绝了这次认证请求"
-        20 -> "Steam 认证服务暂时不可用"
-        63 -> "需要邮箱中的 Steam Guard 验证码"
-        65 -> "Steam Guard 验证码错误"
-        66 -> "该账号当前无法使用邮箱验证码登录"
-        74 -> "需要先完成邮箱验证后才能登录"
-        84 -> "请求过于频繁，请稍后再试"
-        85 -> "需要 Steam 手机令牌确认或动态码"
-        87 -> "登录尝试过于频繁，请稍后再试"
-        88 -> "Steam 手机令牌动态码错误"
+        5 -> "Incorrect username or password"
+        8 -> "Steam rejected the authentication request parameters"
+        15 -> "Steam denied this authentication request"
+        20 -> "Steam authentication service is temporarily unavailable"
+        63 -> "Email Steam Guard verification code required"
+        65 -> "Incorrect Steam Guard code"
+        66 -> "This account cannot currently sign in with an email verification code"
+        74 -> "Email verification is required before signing in"
+        84 -> "Too many requests, please try again later"
+        85 -> "Steam Mobile Authenticator confirmation or code required"
+        87 -> "Too many login attempts, please try again later"
+        88 -> "Incorrect Steam Mobile Authenticator code"
         else -> null
     }
 

@@ -15,8 +15,8 @@ class MainActivityTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     private fun dismissUsageNoticeIfShown() {
-        if (composeRule.onAllNodesWithText("我知道了").fetchSemanticsNodes().isNotEmpty()) {
-            composeRule.onNodeWithText("我知道了").performClick()
+        if (composeRule.onAllNodesWithText("Got it").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithText("Got it").performClick()
         }
     }
 
@@ -25,18 +25,18 @@ class MainActivityTest {
         dismissUsageNoticeIfShown()
         composeRule.onNodeWithTag("gameLibraryTab").assertIsDisplayed()
         composeRule.onNodeWithTag("modLibraryTab").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("添加游戏").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Add Game").assertIsDisplayed()
     }
 
     @Test
     fun modLibraryDisplayModeToggle_switchesMode() {
         dismissUsageNoticeIfShown()
         composeRule.onNodeWithTag("modLibraryTab").performClick()
-        composeRule.onNodeWithContentDescription("检查模组更新").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("切换为总览模式").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Check for mod updates").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Switch to overview").assertIsDisplayed()
         composeRule.onNodeWithTag("modLibraryDisplayModeToggle").performClick()
-        composeRule.onNodeWithContentDescription("切换为大图显示").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Switch to large preview").assertIsDisplayed()
         composeRule.onNodeWithTag("modLibraryDisplayModeToggle").performClick()
-        composeRule.onNodeWithContentDescription("切换为精简列表").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Switch to compact list").assertIsDisplayed()
     }
 }

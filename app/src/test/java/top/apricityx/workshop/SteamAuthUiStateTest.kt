@@ -16,9 +16,9 @@ class SteamAuthUiStateTest {
         val items = SteamAccountsSnapshot().toUiState().accountListItems()
 
         assertThat(items).hasSize(1)
-        assertThat(items.first().accountName).isEqualTo("匿名")
+        assertThat(items.first().accountName).isEqualTo("Anonymous")
         assertThat(items.first().isActive).isTrue()
-        assertThat(items.first().statusText).isEqualTo("当前浏览账号")
+        assertThat(items.first().statusText).isEqualTo("Active browsing account")
         assertThat(items.first().canManage).isFalse()
     }
 
@@ -38,7 +38,7 @@ class SteamAuthUiStateTest {
         ).toUiState()
 
         assertThat(uiState.isBrowsingUnauthenticated).isTrue()
-        assertThat(uiState.statusSummary).contains("需要重新认证")
+        assertThat(uiState.statusSummary).contains("Re-authentication is required")
     }
 
     @Test
@@ -57,7 +57,7 @@ class SteamAuthUiStateTest {
         ).toUiState()
 
         assertThat(uiState.isBrowsingUnauthenticated).isFalse()
-        assertThat(uiState.statusSummary).contains("工坊浏览会自动投影 Steam 登录态")
+        assertThat(uiState.statusSummary).contains("Workshop browsing uses your Steam session")
     }
 
     @Test
@@ -76,9 +76,9 @@ class SteamAuthUiStateTest {
         ).toUiState().accountListItems()
 
         assertThat(items).hasSize(2)
-        assertThat(items[0].accountName).isEqualTo("匿名")
+        assertThat(items[0].accountName).isEqualTo("Anonymous")
         assertThat(items[0].isActive).isFalse()
-        assertThat(items[0].statusText).isEqualTo("匿名浏览")
+        assertThat(items[0].statusText).isEqualTo("Anonymous browsing")
         assertThat(items[0].canManage).isFalse()
         assertThat(items[1].accountName).isEqualTo("Ready")
         assertThat(items[1].isActive).isTrue()
