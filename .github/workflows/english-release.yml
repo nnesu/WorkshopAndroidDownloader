@@ -1,0 +1,98 @@
+name: English APK Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (avoid v* prefix to skip upstream release-signing workflow)"
+        required: false
+        default: "en-1.1.10-hotfix8"
+      title:
+        description: "Release title"
+        required: false
+        default: "Workshop Downloader v1.1.10-hotfix8 (English)"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: english-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build and publish English APK
+    runs-on: ubuntu-latest
+    env:
+      USE_ALIYUN_MIRROR: "false"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare signing keystore
+        shell: bash
+        run: |
+          set -euo pipefail
+          keystore_path="$RUNNER_TEMP/english-release.jks"
+          keytool -genkeypair -noprompt \
+            -keystore "$keystore_path" \
+            -storepass "workshop-en-release" \
+            -keypass "workshop-en-release" \
+            -alias "workshop-en" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=WorkshopAndroidDownloader English Fork, OU=Community, O=nnesu, L=Unknown, S=Unknown, C=US"
+          echo "RELEASE_STORE_FILE=$keystore_path" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        env:
+          RELEASE_STORE_FILE: ${{ env.RELEASE_STORE_FILE }}
+          RELEASE_STORE_PASSWORD: "workshop-en-release"
+          RELEASE_KEY_ALIAS: "workshop-en"
+          RELEASE_KEY_PASSWORD: "workshop-en-release"
+        run: ./gradlew -Dorg.gradle.java.home="$JAVA_HOME" :app:assembleRelease --stacktrace
+
+      - name: Stage release APK
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag || 'en-1.1.10-hotfix8' }}
+        run: |
+          set -euo pipefail
+          apk_name="WorkshopAndroidDownloader-${TAG}-release.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/$apk_name"
+          echo "APK_PATH=$RUNNER_TEMP/$apk_name" >> "$GITHUB_ENV"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorkshopAndroidDownloader-${{ inputs.tag || 'en-1.1.10-hotfix8' }}
+          path: ${{ env.APK_PATH }}
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || 'en-1.1.10-hotfix8' }}
+          TITLE: ${{ inputs.title || 'Workshop Downloader v1.1.10-hotfix8 (English)' }}
+          APK_PATH: ${{ env.APK_PATH }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          notes=$'English UI translation fork of [Apricityx/WorkshopAndroidDownloader](https://github.com/Apricityx/WorkshopAndroidDownloader) (based on v1.1.10-hotfix8).\n\n### Changes\n- Full English UI translation (screens, dialogs, notifications, logs, and Steam auth messages)\n- Default Steam language preference set to English\n- R8-minified, signed release APK (uninstall the original Chinese app first if already installed)'
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_PATH" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$notes"
+          else
+            gh release create "$TAG" "$APK_PATH" --target main --title "$TITLE" --notes "$notes"
+          fi
