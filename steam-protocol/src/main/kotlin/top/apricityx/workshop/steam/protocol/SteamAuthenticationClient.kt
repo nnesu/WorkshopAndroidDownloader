@@ -86,7 +86,7 @@ class SteamAuthenticationClient(
         } catch (error: Throwable) {
             debugLogger.log("Protocol: credential auth failed ${error::class.java.simpleName}: ${error.message.orEmpty()}")
             session.close()
-            throw error.asAuthenticationException("Steam 登录失败")
+            throw error.asAuthenticationException("Steam login failed")
         }
     }
 
@@ -127,7 +127,7 @@ class SteamAuthenticationClient(
                 )
             } catch (error: Throwable) {
                 debugLogger.log("Protocol: GenerateAccessTokenForApp failed ${error::class.java.simpleName}: ${error.message.orEmpty()}")
-                throw error.asAuthenticationException("生成 Steam Web Token 失败")
+                throw error.asAuthenticationException("Failed to generate Steam Web Token")
             }
         }
     }
@@ -156,7 +156,7 @@ class SteamAuthenticationClient(
                 debugLogger.log("Protocol: refresh token revoked successfully.")
             } catch (error: Throwable) {
                 debugLogger.log("Protocol: RevokeRefreshToken failed ${error::class.java.simpleName}: ${error.message.orEmpty()}")
-                throw error.asAuthenticationException("撤销 Steam Refresh Token 失败")
+                throw error.asAuthenticationException("Failed to revoke Steam Refresh Token")
             }
         }
     }
@@ -190,7 +190,7 @@ class SteamCredentialAuthSession internal constructor(
             debugLogger.log("Protocol: Steam Guard code accepted by service.")
         } catch (error: Throwable) {
             debugLogger.log("Protocol: UpdateAuthSessionWithSteamGuardCode failed ${error::class.java.simpleName}: ${error.message.orEmpty()}")
-            throw error.asAuthenticationException("提交 Steam Guard 验证码失败")
+            throw error.asAuthenticationException("Failed to submit Steam Guard code")
         }
     }
 
@@ -221,7 +221,7 @@ class SteamCredentialAuthSession internal constructor(
             )
         } catch (error: Throwable) {
             debugLogger.log("Protocol: PollAuthSessionStatus failed ${error::class.java.simpleName}: ${error.message.orEmpty()}")
-            throw error.asAuthenticationException("轮询 Steam 登录状态失败")
+            throw error.asAuthenticationException("Failed to poll Steam login status")
         }
     }
 

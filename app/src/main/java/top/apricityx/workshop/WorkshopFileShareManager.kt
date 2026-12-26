@@ -18,7 +18,7 @@ object WorkshopFileShareManager {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
 
-        return Intent.createChooser(shareIntent, "分享文件").apply {
+        return Intent.createChooser(shareIntent, "Share file").apply {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }

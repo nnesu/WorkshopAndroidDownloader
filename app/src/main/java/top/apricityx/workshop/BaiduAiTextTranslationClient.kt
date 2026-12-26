@@ -43,7 +43,7 @@ class BaiduAiTextTranslationClient(
         reference: String? = null,
     ): String = withContext(Dispatchers.IO) {
         require(credentials.isConfigured()) {
-            "请先在设置中配置百度大模型文本翻译的 AppID 和 API Key。"
+            "Please configure your Baidu LLM Text Translation AppID and API Key in Settings first."
         }
 
         val normalizedText = text.trim()
@@ -85,18 +85,18 @@ class BaiduAiTextTranslationClient(
                 return@withContext translatedText
             }
 
-            throw IllegalStateException("百度大模型文本翻译返回了无法识别的结果。")
+            throw IllegalStateException("Baidu LLM Text Translation returned an unrecognized result.")
         }
     }
 
     private fun parsePayload(payload: String): JsonObject {
         if (payload.isBlank()) {
-            throw IllegalStateException("百度大模型文本翻译返回了空响应。")
+            throw IllegalStateException("Baidu LLM Text Translation returned an empty response.")
         }
         return runCatching {
             json.parseToJsonElement(payload).jsonObject
         }.getOrElse {
-            throw IllegalStateException("百度大模型文本翻译返回了无法解析的响应。")
+            throw IllegalStateException("Baidu LLM Text Translation returned an unparseable response.")
         }
     }
 
@@ -104,11 +104,11 @@ class BaiduAiTextTranslationClient(
         errorCode: String?,
         errorMessage: String?,
     ): String {
-        val normalizedMessage = errorMessage?.takeIf(String::isNotBlank) ?: "请求失败"
+        val normalizedMessage = errorMessage?.takeIf(String::isNotBlank) ?: "Request failed"
         return if (errorCode.isNullOrBlank()) {
-            "百度大模型文本翻译失败：$normalizedMessage。"
+            "Baidu LLM Text Translation failed: $normalizedMessage."
         } else {
-            "百度大模型文本翻译失败：$normalizedMessage（错误码：$errorCode）。"
+            "Baidu LLM Text Translation failed: $normalizedMessage (error code: $errorCode)."
         }
     }
 

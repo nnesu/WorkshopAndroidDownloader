@@ -32,7 +32,7 @@ data class DownloadCenterTaskUiState(
     val gameTitle: String,
     val itemTitle: String,
     val boundAccountId: String? = null,
-    val boundAccountName: String = "匿名",
+    val boundAccountName: String = "Anonymous",
     val status: DownloadCenterTaskStatus = DownloadCenterTaskStatus.Queued,
     val phase: DownloadState = DownloadState.Idle,
     val logs: List<String> = emptyList(),
@@ -94,9 +94,9 @@ fun DownloadCenterTaskUiState.canResume(): Boolean =
 
 fun DownloadCenterTaskUiState.resumeActionLabel(): String =
     when (status) {
-        DownloadCenterTaskStatus.Failed -> "重试下载"
-        DownloadCenterTaskStatus.Paused -> "继续下载"
-        else -> "继续下载"
+        DownloadCenterTaskStatus.Failed -> "Retry Download"
+        DownloadCenterTaskStatus.Paused -> "Resume Download"
+        else -> "Resume Download"
     }
 
 fun DownloadCenterTaskUiState.removeActionLabel(): String =
@@ -104,11 +104,11 @@ fun DownloadCenterTaskUiState.removeActionLabel(): String =
         DownloadCenterTaskStatus.Queued,
         DownloadCenterTaskStatus.Running,
         DownloadCenterTaskStatus.Paused,
-        -> "取消任务"
+        -> "Cancel Task"
 
         DownloadCenterTaskStatus.Success,
         DownloadCenterTaskStatus.Failed,
-        -> "删除任务"
+        -> "Delete Task"
     }
 
 fun DownloadCenterTaskUiState.hasDeterminateProgress(): Boolean =
@@ -132,23 +132,23 @@ fun DownloadCenterTaskUiState.progressFraction(): Float =
 
 fun DownloadCenterTaskUiState.summaryText(): String =
     when (status) {
-        DownloadCenterTaskStatus.Queued -> "排队中，等待开始下载 · 账号 $boundAccountName"
+        DownloadCenterTaskStatus.Queued -> "Queued, waiting to start · Account $boundAccountName"
         DownloadCenterTaskStatus.Running -> listOfNotNull(
             phase.displayName(),
             progress.percentText(),
             progress.bytesText(),
-            "账号 $boundAccountName",
-        ).joinToString(" · ").ifBlank { "正在下载" }
+            "Account $boundAccountName",
+        ).joinToString(" · ").ifBlank { "Downloading" }
 
         DownloadCenterTaskStatus.Paused -> listOfNotNull(
-            "已暂停",
+            "Paused",
             progress.percentText(),
             progress.bytesText(),
-            "账号 $boundAccountName",
-        ).joinToString(" · ").ifBlank { "已暂停，可继续下载" }
+            "Account $boundAccountName",
+        ).joinToString(" · ").ifBlank { "Paused, ready to resume" }
 
-        DownloadCenterTaskStatus.Success -> "已完成，可到模组库查看文件 · 账号 $boundAccountName"
-        DownloadCenterTaskStatus.Failed -> listOfNotNull(errorMessage ?: "下载失败，可重试下载", "账号 $boundAccountName").joinToString(" · ")
+        DownloadCenterTaskStatus.Success -> "Completed, view files in Mod Library · Account $boundAccountName"
+        DownloadCenterTaskStatus.Failed -> listOfNotNull(errorMessage ?: "Download failed, tap to retry", "Account $boundAccountName").joinToString(" · ")
     }
 
 fun DownloadCenterTaskUiState.statusLabel(): String =
@@ -159,11 +159,11 @@ fun DownloadCenterTaskUiState.phaseLabel(): String =
 
 fun DownloadCenterTaskUiState.progressDetails(): List<String> =
     buildList {
-        progress.percentText()?.let { add("总进度 $it") }
-        progress.bytesText()?.let { add("数据 $it") }
-        progress.chunkText()?.let { add("分块 $it") }
-        progress.fileText()?.let { add("文件 $it") }
-        progress.speedText()?.let { add("速度 $it") }
+        progress.percentText()?.let { add("Progress $it") }
+        progress.bytesText()?.let { add("Data $it") }
+        progress.chunkText()?.let { add("Chunks $it") }
+        progress.fileText()?.let { add("Files $it") }
+        progress.speedText()?.let { add("Speed $it") }
     }
 
 private val DownloadCenterProgressSnapshot.fraction: Float?
@@ -202,22 +202,22 @@ private fun DownloadCenterProgressSnapshot.speedText(): String? =
 
 private fun DownloadState.displayName(): String =
     when (this) {
-        DownloadState.Idle -> "等待中"
-        DownloadState.Resolving -> "解析元数据"
-        DownloadState.Connecting -> "连接内容服务器"
-        DownloadState.Downloading -> "下载中"
-        DownloadState.Paused -> "已暂停"
-        DownloadState.Success -> "已完成"
-        DownloadState.Failed -> "失败"
+        DownloadState.Idle -> "Waiting"
+        DownloadState.Resolving -> "Resolving metadata"
+        DownloadState.Connecting -> "Connecting to content server"
+        DownloadState.Downloading -> "Downloading"
+        DownloadState.Paused -> "Paused"
+        DownloadState.Success -> "Completed"
+        DownloadState.Failed -> "Failed"
     }
 
 fun DownloadCenterTaskStatus.displayName(): String =
     when (this) {
-        DownloadCenterTaskStatus.Queued -> "排队中"
-        DownloadCenterTaskStatus.Running -> "下载中"
-        DownloadCenterTaskStatus.Paused -> "已暂停"
-        DownloadCenterTaskStatus.Success -> "已完成"
-        DownloadCenterTaskStatus.Failed -> "失败"
+        DownloadCenterTaskStatus.Queued -> "Queued"
+        DownloadCenterTaskStatus.Running -> "Downloading"
+        DownloadCenterTaskStatus.Paused -> "Paused"
+        DownloadCenterTaskStatus.Success -> "Completed"
+        DownloadCenterTaskStatus.Failed -> "Failed"
     }
 
 private fun DownloadCenterTaskStatus.sortOrder(): Int =
